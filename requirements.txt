@@ -1,0 +1,8 @@
+streamlit
+pandas
+plotly
+networkx
+sentence-transformers
+chromadb
+google-genai
+python-dotenv

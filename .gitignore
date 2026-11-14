@@ -1,0 +1,32 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Local database
+database/memoryos.db
+
+# User-uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Local vector database
+chroma_db/
+.chroma/
+database/chroma_db/
+
+# IDE and system files
+.vscode/
+.DS_Store
+Thumbs.db

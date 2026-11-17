@@ -550,8 +550,6 @@ elif selected_page == "Knowledge Graph":
 
 elif selected_page == "Tasks":
 
-    st.title("✓ Tasks")
-
     render_tasks()
 
 

@@ -889,5 +889,25 @@ div[data-testid="stCaptionContainer"] {
 
 
 /* =========================================================
+   KNOWLEDGE GRAPH — READABLE ON PHONES
+   The graph keeps a readable width and scrolls sideways
+   instead of shrinking.
+========================================================= */
+
+@media (max-width: 768px) {
+
+    div[data-testid="stGraphVizChart"] {
+        padding: 10px;
+    }
+
+    div[data-testid="stGraphVizChart"] svg {
+        min-width: 680px !important;
+        width: 680px !important;
+        max-width: none !important;
+        height: auto !important;
+    }
+}
+
+/* =========================================================
    END OF MEMORYOS PURPLE THEME
 ========================================================= */

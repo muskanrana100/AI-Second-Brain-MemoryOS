@@ -1,7 +1,7 @@
-
 import streamlit as st
 import numpy as np
 import re
+import textwrap
 from itertools import combinations
 
 from backend.database import get_items
@@ -55,6 +55,25 @@ def escape_dot(text):
         .replace('"', '\\"')
         .replace("\n", " ")
     )
+
+
+def make_node_label(emoji, title, width=26, max_lines=2):
+
+    # Wrap long titles onto up to two lines so nodes
+    # stay readable instead of becoming one wide line.
+
+    text = f"{emoji} {title}"
+
+    lines = textwrap.wrap(
+        text,
+        width=width,
+        max_lines=max_lines,
+        placeholder="..."
+    ) or [text]
+
+    # "\\n" is the literal two-character sequence that
+    # Graphviz reads as a line break inside a label.
+    return "\\n".join(escape_dot(line) for line in lines)
 
 
 # ==========================================
@@ -459,27 +478,31 @@ def render_knowledge_graph():
 
             graph [
                 bgcolor="transparent",
+                rankdir="LR",
                 overlap=false,
                 splines=true,
-                pad="0.4",
-                nodesep="0.6",
-                ranksep="1.0"
+                pad="0.5",
+                nodesep="0.55",
+                ranksep="1.4"
             ];
 
             node [
                 style="filled,rounded",
+                shape="box",
                 color="#9147F5",
                 fontcolor="#F7F0FF",
                 fontname="Arial",
-                fontsize=11,
-                margin="0.18,0.12"
+                fontsize=13,
+                margin="0.25,0.16",
+                width="2.8"
             ];
 
             edge [
                 color="#9147F5",
                 fontcolor="#C69AFF",
                 fontname="Arial",
-                fontsize=9
+                fontsize=11,
+                penwidth=1.5
             ];
         """
 
@@ -488,8 +511,9 @@ def render_knowledge_graph():
 
             node_id = escape_dot(item["id"])
 
-            label = escape_dot(
-                f"{item['emoji']} {item['title'][:35]}"
+            label = make_node_label(
+                item["emoji"],
+                item["title"]
             )
 
             fill_color = category_colors.get(

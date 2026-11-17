@@ -1,48 +1,26 @@
-
 import streamlit as st
 import json
-
 from datetime import datetime
 
 from backend.database import (
-    get_user_profile,
-    save_user_profile,
+    initialize_database,
     get_items,
-    count_items,
+    save_item,
     update_item,
-    delete_item
+    delete_item,
+    count_items,
+    get_user_profile,
+    save_user_profile
 )
 
 
-def render_settings():
+# =========================================================
+# PERSONAL PROFILE
+# =========================================================
 
-    st.title("⚙️ Settings")
+def render_personal_profile():
 
-    st.write(
-        "Manage your profile, application preferences "
-        "and personal knowledge."
-    )
-
-    # --------------------------------
-    # APPLICATION PREFERENCES
-    # --------------------------------
-
-    if "user_preferences" not in st.session_state:
-
-        st.session_state.user_preferences = {
-            "username": "My Second Brain",
-            "landing_page": "Home",
-            "compact_mode": False,
-            "notifications": True
-        }
-
-    preferences = st.session_state.user_preferences
-
-    # --------------------------------
-    # PERSONAL PROFILE
-    # --------------------------------
-
-    st.subheader("👤 Personal Profile")
+    st.subheader("Personal Profile")
 
     profile = get_user_profile()
 
@@ -56,33 +34,31 @@ def render_settings():
         learning_preferences = st.text_area(
             "Learning Preferences",
             value=profile.get("learning_preferences", ""),
-            placeholder="Example: Beginner-friendly explanations"
+            placeholder="Example: I prefer beginner-friendly explanations."
         )
 
         interests = st.text_area(
-            "Your Interests",
-            value=profile.get("interests", ""),
-            placeholder="Example: AI, Machine Learning, Python"
+            "Interests",
+            value=profile.get("interests", "")
         )
 
         career_goals = st.text_area(
             "Career Goals",
-            value=profile.get("career_goals", ""),
-            placeholder="Example: Become an AI Engineer"
+            value=profile.get("career_goals", "")
         )
 
-        response_style = st.text_input(
-            "Preferred AI Response Style",
+        response_style = st.text_area(
+            "Preferred Response Style",
             value=profile.get("response_style", ""),
-            placeholder="Example: Step-by-step with examples"
+            placeholder="Example: Detailed explanations with practical examples."
         )
 
-        save_profile = st.form_submit_button(
-            "💾 Save Personal Profile",
+        submitted = st.form_submit_button(
+            "Save Profile",
             use_container_width=True
         )
 
-        if save_profile:
+        if submitted:
 
             updated_profile = {
                 "name": name.strip(),
@@ -92,336 +68,504 @@ def render_settings():
                 "response_style": response_style.strip()
             }
 
-            save_user_profile(updated_profile)
+            try:
+                save_user_profile(updated_profile)
 
-            st.success("Personal profile saved permanently!")
-
-            st.rerun()
-
-    st.caption(
-        "Your profile is stored in SQLite and remains "
-        "available after restarting MemoryOS."
-    )
-
-    st.divider()
-
-    # --------------------------------
-    # MEMORY MANAGEMENT
-    # --------------------------------
-
-    st.subheader("🧠 Long-Term Memory Management")
-
-    memories = get_items("memories")
-
-    st.metric("Saved Memories", len(memories))
-
-    if not memories:
-
-        st.info(
-            "No saved memories yet. Approve memory suggestions "
-            "from the AI Assistant to build your memory bank."
-        )
-
-    else:
-
-        memory_options = {
-            f"{memory.get('title', 'Untitled')} "
-            f"({memory.get('category', 'Memory')})": memory["id"]
-            for memory in memories
-        }
-
-        selected_label = st.selectbox(
-            "Select a memory to manage",
-            options=list(memory_options.keys()),
-            key="memory_manager_selector"
-        )
-
-        selected_id = memory_options[selected_label]
-
-        selected_memory = next(
-            (
-                memory for memory in memories
-                if memory["id"] == selected_id
-            ),
-            None
-        )
-
-        if selected_memory:
-
-            with st.form("edit_memory_form"):
-
-                edited_title = st.text_input(
-                    "Memory Title",
-                    value=selected_memory.get("title", "")
+                st.session_state["profile_save_notice"] = (
+                    "Your profile was saved successfully!"
                 )
-
-                edited_content = st.text_area(
-                    "Memory Content",
-                    value=selected_memory.get("content", "")
-                )
-
-                categories = [
-                    "Preference",
-                    "Interest",
-                    "Career Goal",
-                    "Project",
-                    "Learning"
-                ]
-
-                current_category = selected_memory.get(
-                    "category", "Preference"
-                )
-
-                category_index = (
-                    categories.index(current_category)
-                    if current_category in categories
-                    else 0
-                )
-
-                edited_category = st.selectbox(
-                    "Category",
-                    categories,
-                    index=category_index
-                )
-
-                save_memory = st.form_submit_button(
-                    "💾 Update Memory",
-                    use_container_width=True
-                )
-
-                if save_memory:
-
-                    if not edited_title.strip() or not edited_content.strip():
-
-                        st.warning(
-                            "Title and content cannot be empty."
-                        )
-
-                    else:
-
-                        update_item(
-                            "memories",
-                            selected_id,
-                            {
-                                "title": edited_title.strip(),
-                                "content": edited_content.strip(),
-                                "category": edited_category
-                            }
-                        )
-
-                        st.success("Memory updated successfully!")
-
-                        st.rerun()
-
-            if st.button(
-                "🗑️ Delete Selected Memory",
-                use_container_width=True
-            ):
-
-                delete_item("memories", selected_id)
-
-                st.success("Memory deleted successfully!")
 
                 st.rerun()
 
-    st.divider()
+            except Exception as error:
+                st.error(f"Could not save profile: {error}")
 
-    # --------------------------------
-    # APPLICATION IDENTITY
-    # --------------------------------
+    if st.session_state.get("profile_save_notice"):
 
-    st.subheader("✨ Application Identity")
-
-    with st.form("application_profile_form"):
-
-        username = st.text_input(
-            "Application Name",
-            value=preferences["username"]
+        st.success(
+            st.session_state.pop("profile_save_notice")
         )
 
-        save_application = st.form_submit_button(
-            "Save Application Name",
+
+# =========================================================
+# LONG-TERM MEMORY MANAGEMENT
+# =========================================================
+
+def render_memory_management():
+
+    st.subheader("Long-Term Memory Management")
+
+    memories = get_items("memories") or []
+
+    st.write(
+        "These are the memories that MemoryOS has saved "
+        "to personalize your AI experience."
+    )
+
+    st.metric("Total Saved Memories", len(memories))
+
+    if not memories:
+
+        st.info("No saved memories yet.")
+
+        return
+
+    st.divider()
+
+    # Display all saved memories
+    # (containers are used here instead of expanders,
+    # because this section already sits inside an expander)
+    for index, memory in enumerate(memories, start=1):
+
+        with st.container(border=True):
+
+            st.markdown(
+                f"**{index}. {memory.get('title', 'Untitled Memory')}**"
+            )
+
+            st.write(
+                memory.get("content", "")
+            )
+
+            st.caption(
+                f"Category: {memory.get('category', 'General')}"
+            )
+
+            if memory.get("created_at"):
+                st.caption(
+                    f"Created: {memory.get('created_at')}"
+                )
+
+    st.divider()
+
+    st.markdown("### Edit or Delete a Memory")
+
+    # Select memory using its unique ID
+    memory_options = {}
+
+    for memory in memories:
+
+        memory_id = memory.get("id")
+
+        if memory_id:
+
+            label = (
+                f"{memory.get('title', 'Untitled')} "
+                f"({str(memory_id)[:8]})"
+            )
+
+            memory_options[label] = memory
+
+    if not memory_options:
+
+        st.warning("No editable memory IDs were found.")
+
+        return
+
+    selected_label = st.selectbox(
+        "Select a Memory",
+        list(memory_options.keys()),
+        key="selected_memory_label"
+    )
+
+    selected_memory = memory_options[selected_label]
+
+    selected_id = selected_memory.get("id")
+
+    # -----------------------------------------------------
+    # EDIT MEMORY
+    # -----------------------------------------------------
+
+    st.markdown("#### Edit Selected Memory")
+
+    with st.form("edit_memory_form"):
+
+        updated_title = st.text_input(
+            "Memory Title",
+            value=selected_memory.get("title", "")
+        )
+
+        updated_content = st.text_area(
+            "Memory Content",
+            value=selected_memory.get("content", ""),
+            height=120
+        )
+
+        categories = [
+            "Preference",
+            "Interest",
+            "Career Goal",
+            "Project",
+            "Learning",
+            "General"
+        ]
+
+        current_category = selected_memory.get(
+            "category",
+            "General"
+        )
+
+        if current_category not in categories:
+            categories.append(current_category)
+
+        category_index = categories.index(current_category)
+
+        updated_category = st.selectbox(
+            "Category",
+            categories,
+            index=category_index
+        )
+
+        update_button = st.form_submit_button(
+            "Update Memory",
             use_container_width=True
         )
 
-        if save_application:
+        if update_button:
 
-            if username.strip():
+            if not updated_title.strip():
+                st.error("Memory title cannot be empty.")
 
-                preferences["username"] = username.strip()
-
-                st.success("Application name updated!")
+            elif not updated_content.strip():
+                st.error("Memory content cannot be empty.")
 
             else:
 
-                st.warning("Application name cannot be empty.")
+                updated_data = {
+                    "title": updated_title.strip(),
+                    "content": updated_content.strip(),
+                    "category": updated_category,
+                    "updated_at": datetime.now().isoformat()
+                }
+
+                try:
+
+                    success = update_item(
+                        "memories",
+                        selected_id,
+                        updated_data
+                    )
+
+                    if success:
+
+                        # Verify that the updated data
+                        # actually exists in SQLite.
+                        saved_memories = get_items("memories") or []
+
+                        saved_memory = next(
+                            (
+                                memory for memory in saved_memories
+                                if memory.get("id") == selected_id
+                            ),
+                            None
+                        )
+
+                        if (
+                            saved_memory
+                            and saved_memory.get("title") == updated_title.strip()
+                            and saved_memory.get("content") == updated_content.strip()
+                            and saved_memory.get("category") == updated_category
+                        ):
+
+                            st.session_state["memory_update_notice"] = (
+                                "Memory updated and verified successfully!"
+                            )
+
+                            st.rerun()
+
+                        else:
+                            st.error(
+                                "Update was attempted, but verification failed."
+                            )
+
+                    else:
+                        st.error(
+                            "Memory could not be updated in the database."
+                        )
+
+                except Exception as error:
+
+                    st.error(
+                        f"Error while updating memory: {error}"
+                    )
+
+    if st.session_state.get("memory_update_notice"):
+
+        st.success(
+            st.session_state.pop("memory_update_notice")
+        )
 
     st.divider()
 
-    # --------------------------------
-    # APPLICATION PREFERENCES
-    # --------------------------------
+    # -----------------------------------------------------
+    # DELETE MEMORY
+    # -----------------------------------------------------
 
-    st.subheader("🎨 Application Preferences")
+    st.markdown("#### Delete Selected Memory")
 
-    pages = [
-        "Home",
-        "Notes",
-        "Knowledge Graph",
-        "Tasks",
-        "Projects",
-        "Assets",
-        "AI Assistant",
-        "Settings"
+    st.warning(
+        "Deleting a memory is permanent. "
+        "Make sure you want to remove it."
+    )
+
+    confirm_delete = st.checkbox(
+        "I confirm that I want to delete this memory.",
+        key=f"confirm_delete_memory_{selected_id}"
+    )
+
+    if st.button(
+        "Delete Memory",
+        disabled=not confirm_delete,
+        use_container_width=True
+    ):
+
+        try:
+
+            success = delete_item(
+                "memories",
+                selected_id
+            )
+
+            if success:
+
+                st.session_state["memory_delete_notice"] = (
+                    "Memory deleted successfully!"
+                )
+
+                st.rerun()
+
+            else:
+
+                st.error(
+                    "Memory could not be deleted."
+                )
+
+        except Exception as error:
+
+            st.error(
+                f"Error while deleting memory: {error}"
+            )
+
+    if st.session_state.get("memory_delete_notice"):
+
+        st.success(
+            st.session_state.pop("memory_delete_notice")
+        )
+
+
+# =========================================================
+# KNOWLEDGE STATISTICS
+# =========================================================
+
+def render_knowledge_statistics():
+
+    st.subheader("Knowledge Statistics")
+
+    record_types = [
+        "memories",
+        "notes",
+        "tasks",
+        "projects"
     ]
 
-    with st.form("preferences_form"):
+    columns = st.columns(4)
 
-        landing_page = st.selectbox(
-            "Default Landing Page",
-            pages,
-            index=pages.index(preferences["landing_page"])
-        )
+    for column, record_type in zip(columns, record_types):
 
-        compact_mode = st.checkbox(
-            "Compact Mode",
-            value=preferences["compact_mode"]
-        )
+        try:
+            count = count_items(record_type)
+        except Exception:
+            count = len(get_items(record_type) or [])
 
-        notifications = st.checkbox(
-            "Enable Notifications",
-            value=preferences["notifications"]
-        )
+        with column:
 
-        save_preferences = st.form_submit_button(
-            "Save Preferences",
-            use_container_width=True
-        )
+            st.metric(
+                record_type.capitalize(),
+                count
+            )
 
-        if save_preferences:
 
-            preferences["landing_page"] = landing_page
-            preferences["compact_mode"] = compact_mode
-            preferences["notifications"] = notifications
+# =========================================================
+# EXPORT KNOWLEDGE
+# =========================================================
 
-            st.success("Preferences saved successfully!")
+def render_export_section():
 
-    st.caption(
-        "Application preferences are currently session-based."
+    st.subheader("Export Your Knowledge")
+
+    st.write(
+        "Download your saved MemoryOS knowledge "
+        "as a JSON file."
     )
 
-    st.divider()
+    export_data = {}
 
-    # --------------------------------
-    # KNOWLEDGE STATISTICS
-    # --------------------------------
+    record_types = [
+        "memories",
+        "notes",
+        "tasks",
+        "projects"
+    ]
 
-    st.subheader("📊 Knowledge Statistics")
+    for record_type in record_types:
 
-    memories = get_items("memories")
-    notes = get_items("notes")
-    tasks = get_items("tasks")
-    projects = get_items("projects")
-    assets = get_items("assets")
+        export_data[record_type] = (
+            get_items(record_type) or []
+        )
 
-    total_items = (
-        len(memories)
-        + len(notes)
-        + len(tasks)
-        + len(projects)
-        + len(assets)
-    )
+    export_data["profile"] = get_user_profile()
 
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.metric("Memories", count_items("memories"))
-
-    with col2:
-        st.metric("Notes", count_items("notes"))
-
-    with col3:
-        st.metric("Tasks", count_items("tasks"))
-
-    col4, col5, col6 = st.columns(3)
-
-    with col4:
-        st.metric("Projects", count_items("projects"))
-
-    with col5:
-        st.metric("Assets", count_items("assets"))
-
-    with col6:
-        st.metric("Total Items", total_items)
-
-    st.divider()
-
-    # --------------------------------
-    # EXPORT KNOWLEDGE
-    # --------------------------------
-
-    st.subheader("📦 Export Your Knowledge")
-
-    export_data = {
-        "application": preferences["username"],
-        "profile": get_user_profile(),
-        "exported_at": datetime.now().isoformat(),
-        "memories": memories,
-        "notes": notes,
-        "tasks": tasks,
-        "projects": projects,
-        "assets": assets
-    }
+    export_data["exported_at"] = datetime.now().isoformat()
 
     json_data = json.dumps(
         export_data,
         indent=4,
-        default=str
+        ensure_ascii=False
     )
 
     st.download_button(
-        label="⬇️ Export Knowledge as JSON",
+        label="Download Knowledge Backup",
         data=json_data,
         file_name="memoryos_backup.json",
         mime="application/json",
         use_container_width=True
     )
 
-    st.divider()
 
-    # --------------------------------
-    # CHAT MANAGEMENT
-    # --------------------------------
+# =========================================================
+# APPLICATION PREFERENCES
+# =========================================================
 
-    st.subheader("💬 Chat Management")
+def render_application_preferences():
 
-    st.info(
-        "Your conversations are stored permanently. "
-        "Use the AI Assistant page to manage individual chats."
+    st.subheader("Application Preferences")
+
+    st.write(
+        "These preferences control the current application session."
     )
 
-    st.divider()
+    st.checkbox(
+        "Enable notifications",
+        value=st.session_state.get(
+            "notifications_enabled",
+            True
+        ),
+        key="notifications_enabled"
+    )
 
-    # --------------------------------
-    # APPLICATION INFORMATION
-    # --------------------------------
+    st.checkbox(
+        "Show task insights",
+        value=st.session_state.get(
+            "task_insights_enabled",
+            True
+        ),
+        key="task_insights_enabled"
+    )
 
-    st.subheader("ℹ️ About MemoryOS")
+    st.checkbox(
+        "Enable AI suggestions",
+        value=st.session_state.get(
+            "ai_suggestions_enabled",
+            True
+        ),
+        key="ai_suggestions_enabled"
+    )
+
+
+# =========================================================
+# ABOUT MEMORYOS
+# =========================================================
+
+def render_about():
+
+    st.subheader("About MemoryOS")
 
     st.markdown(
         """
-        **MemoryOS – Your Personal AI Second Brain**
+        **MemoryOS – Your AI Second Brain**
 
-        - Version: 1.0
-        - Interface: Streamlit
-        - Storage: SQLite + ChromaDB
-        - AI Integration: Google Gemini
-        - Memory Extraction: Gemini
-        - Theme: Premium Futuristic Purple
+        MemoryOS is designed to help you:
+
+        - Store and organize personal knowledge.
+        - Manage notes, tasks and projects.
+        - Build connections between information.
+        - Search knowledge using semantic search.
+        - Interact with an AI assistant.
+        - Save useful long-term memories.
+        - Personalize AI responses using your profile.
         """
     )
 
+    st.caption("MemoryOS | AI Second Brain")
+
+
+# =========================================================
+# MAIN SETTINGS PAGE
+# =========================================================
+
+def render_settings():
+
+    initialize_database()
+
+    st.title("Settings")
+
     st.caption(
-        "Your personal knowledge workspace, "
-        "designed to organize and connect your digital life."
+        "Manage your profile, memories, application "
+        "preferences and knowledge."
     )
+
+    st.divider()
+
+    # Personal profile
+    with st.expander(
+        "Personal Profile",
+        expanded=True
+    ):
+
+        render_personal_profile()
+
+    st.divider()
+
+    # Memory management
+    with st.expander(
+        "Long-Term Memory Management",
+        expanded=True
+    ):
+
+        render_memory_management()
+
+    st.divider()
+
+    # Statistics
+    with st.expander(
+        "Knowledge Statistics"
+    ):
+
+        render_knowledge_statistics()
+
+    st.divider()
+
+    # Export
+    with st.expander(
+        "Export Knowledge"
+    ):
+
+        render_export_section()
+
+    st.divider()
+
+    # Preferences
+    with st.expander(
+        "Application Preferences"
+    ):
+
+        render_application_preferences()
+
+    st.divider()
+
+    # About
+    with st.expander(
+        "About MemoryOS"
+    ):
+
+        render_about()

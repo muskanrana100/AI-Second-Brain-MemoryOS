@@ -9,7 +9,8 @@ from backend.database import (
     save_item,
     get_items,
     update_item,
-    delete_item
+    delete_item,
+    count_items
 )
 
 from page_modules.notes import render_notes
@@ -37,7 +38,8 @@ st.set_page_config(
 # LOAD CUSTOM CSS
 # ==========================================
 
-css_path = Path("assets/style.css")
+BASE_DIR = Path(__file__).resolve().parent
+css_path = BASE_DIR / "assets" / "style.css"
 
 if css_path.exists():
     with open(css_path, "r", encoding="utf-8") as file:
@@ -77,6 +79,7 @@ pages = [
 with st.sidebar:
 
     # BRAND
+
     st.html("""
     <div class="sidebar-brand">
         <div class="brand-title">✦ SECOND BRAIN</div>
@@ -89,11 +92,13 @@ with st.sidebar:
     st.divider()
 
     # SIDEBAR LABEL
+
     st.html("""
     <div class="sidebar-label">WORKSPACE</div>
     """)
 
     # NAVIGATION BUTTONS
+
     for icon, page in pages:
 
         is_active = (
@@ -113,6 +118,7 @@ with st.sidebar:
     st.divider()
 
     # SIDEBAR FOOTER
+
     st.html("""
     <div class="sidebar-footer">
 
@@ -142,32 +148,53 @@ selected_page = st.session_state.navigation
 if selected_page == "Home":
 
     # --------------------------------------
-    # WELCOME SECTION
+    # LOAD LIVE DATABASE DATA
+    # --------------------------------------
+
+    st.session_state.memories = get_items("memories")
+
+    memories = st.session_state.memories
+
+    memory_count = count_items("memories")
+    document_count = count_items("assets")
+    project_count = count_items("projects")
+
+    total_core_items = (
+        memory_count +
+        document_count +
+        project_count
+    )
+
+    # --------------------------------------
+    # PREMIUM WELCOME HEADER
     # --------------------------------------
 
     st.html("""
-    <div class="welcome-section">
+    <div class="home-hero">
+
+        <div class="hero-eyebrow">
+            ✦ YOUR PERSONAL KNOWLEDGE OS
+        </div>
 
         <h1>
             Good to see you.
-            <span>✦</span>
+            <span class="hero-sparkle">✦</span>
         </h1>
 
         <p>
-            Your knowledge, organized and connected.
-            Welcome to your personal AI workspace.
+            Your ideas, knowledge and projects —
+            all in one intelligent space.
         </p>
+
+        <div class="hero-status">
+            <span class="status-dot"></span>
+            YOUR SECOND BRAIN IS READY
+        </div>
 
     </div>
     """)
 
     st.write("")
-
-    # --------------------------------------
-    # LOAD MEMORIES
-    # --------------------------------------
-
-    st.session_state.memories = get_items("memories")
 
     # --------------------------------------
     # DASHBOARD METRICS
@@ -177,26 +204,26 @@ if selected_page == "Home":
 
     with col1:
         st.metric(
-            "✦ Memories",
-            len(st.session_state.memories)
+            label="✦ Memories",
+            value=memory_count
         )
 
     with col2:
         st.metric(
-            "▧ Documents",
-            0
+            label="▧ Documents",
+            value=document_count
         )
 
     with col3:
         st.metric(
-            "▦ Projects",
-            0
+            label="▦ Projects",
+            value=project_count
         )
 
     with col4:
         st.metric(
-            "◎ Connections",
-            0
+            label="◎ Core Items",
+            value=total_core_items
         )
 
     st.write("")
@@ -207,6 +234,10 @@ if selected_page == "Home":
     # --------------------------------------
 
     st.markdown("### ✦ Quick Capture")
+
+    st.caption(
+        "Save an idea, thought or important detail before you forget it."
+    )
 
     with st.container(border=True):
 
@@ -221,14 +252,13 @@ if selected_page == "Home":
                     "Write anything you want your "
                     "Second Brain to remember..."
                 ),
-                height=110
+                height=115
             )
 
             submitted = st.form_submit_button(
-                "✦ Capture Memory"
+                "✦ Capture Memory",
+                use_container_width=False
             )
-
-        # HANDLE FORM SUBMISSION OUTSIDE FORM
 
         if submitted:
 
@@ -263,7 +293,7 @@ if selected_page == "Home":
     # KNOWLEDGE SPACE + AI ASSISTANT
     # --------------------------------------
 
-    left, right = st.columns([1.5, 1])
+    left, right = st.columns([1.4, 1])
 
     # --------------------------------------
     # KNOWLEDGE SPACE
@@ -275,25 +305,54 @@ if selected_page == "Home":
 
         with st.container(border=True):
 
-            st.html("""
+            st.html(f"""
             <div class="knowledge-space">
 
-                <div class="knowledge-icon">◎</div>
+                <div class="knowledge-orbit">◎</div>
 
-                <h3>Build your knowledge universe</h3>
+                <div class="knowledge-heading">
+                    Your knowledge universe
+                </div>
 
                 <p>
-                    Your saved memories and ideas will
-                    gradually form an interconnected
-                    knowledge network.
+                    Every memory, note, task and project
+                    contributes to your growing knowledge space.
                 </p>
 
+                <div class="knowledge-stats">
+
+                    <div>
+                        <strong>{memory_count}</strong>
+                        <span>Memories</span>
+                    </div>
+
+                    <div>
+                        <strong>{document_count}</strong>
+                        <span>Documents</span>
+                    </div>
+
+                    <div>
+                        <strong>{project_count}</strong>
+                        <span>Projects</span>
+                    </div>
+
+                </div>
+
                 <div class="knowledge-decoration">
-                    ✧ ───── ◎ ───── ✧
+                    ✧ ───────── ◎ ───────── ✧
                 </div>
 
             </div>
             """)
+
+            if st.button(
+                "Explore Knowledge Graph  →",
+                key="home_open_graph",
+                use_container_width=True
+            ):
+
+                st.session_state.navigation = "Knowledge Graph"
+                st.rerun()
 
     # --------------------------------------
     # AI ASSISTANT
@@ -310,23 +369,27 @@ if selected_page == "Home":
 
                 <div class="assistant-icon">✦</div>
 
-                <h3>Your AI companion</h3>
+                <div class="assistant-heading">
+                    Meet your AI companion
+                </div>
 
                 <p>
                     Ask questions, explore ideas and
-                    discover connections across your
-                    personal knowledge.
+                    discover useful information from
+                    your personal knowledge.
                 </p>
 
                 <div class="assistant-status">
-                    ● READY TO ASSIST
+                    <span class="status-dot"></span>
+                    READY TO ASSIST
                 </div>
 
             </div>
             """)
 
             if st.button(
-                "Open AI Assistant",
+                "Open AI Assistant  →",
+                key="home_open_assistant",
                 use_container_width=True
             ):
 
@@ -338,10 +401,16 @@ if selected_page == "Home":
     # --------------------------------------
 
     st.write("")
+    st.divider()
 
-    st.markdown("### ✦ Recent Memories")
+    st.markdown("### ✦ Recently Captured Memories")
 
-    # Load latest memories
+    st.caption(
+        "Your latest thoughts, safely stored in your Second Brain."
+    )
+
+    # LOAD LATEST MEMORIES
+
     st.session_state.memories = get_items("memories")
 
     if st.session_state.memories:
@@ -356,82 +425,104 @@ if selected_page == "Home":
 
             with st.container(border=True):
 
-                st.caption(
-                    f"✦ MEMORY {len(st.session_state.memories) - index}"
-                )
+                memory_col, action_col = st.columns([5, 1])
 
-                st.write(memory.get("content", ""))
+                with memory_col:
 
-                # ----------------------------------
-                # EDIT MEMORY
-                # ----------------------------------
+                    st.caption(
+                        f"✦ MEMORY {len(st.session_state.memories) - index}"
+                    )
 
-                with st.expander("✏️ Edit Memory"):
+                    st.write(
+                        memory.get("content", "")
+                    )
 
-                    with st.form(
-                        key=f"edit_memory_{memory_id}"
-                    ):
+                    created_at = memory.get("created_at")
 
-                        edited_content = st.text_area(
-                            "Edit your memory",
-                            value=memory.get("content", ""),
-                            height=120
+                    if created_at:
+
+                        st.caption(
+                            f"Saved: {created_at[:16].replace('T', ' ')}"
                         )
 
-                        save_memory = st.form_submit_button(
-                            "Save Changes",
+                with action_col:
+
+                    st.write("")
+
+                    with st.popover("•••"):
+
+                        # EDIT MEMORY
+
+                        with st.form(
+                            key=f"edit_memory_{memory_id}"
+                        ):
+
+                            edited_content = st.text_area(
+                                "Edit your memory",
+                                value=memory.get("content", ""),
+                                height=120
+                            )
+
+                            save_memory = st.form_submit_button(
+                                "Save Changes",
+                                use_container_width=True
+                            )
+
+                        if save_memory:
+
+                            if edited_content.strip():
+
+                                update_item(
+                                    "memories",
+                                    memory_id,
+                                    {
+                                        "title": edited_content.strip()[:60],
+                                        "content": edited_content.strip()
+                                    }
+                                )
+
+                                st.success(
+                                    "Memory updated successfully!"
+                                )
+
+                                st.rerun()
+
+                            else:
+
+                                st.warning(
+                                    "Memory cannot be empty."
+                                )
+
+                        st.divider()
+
+                        # DELETE MEMORY
+
+                        if st.button(
+                            "🗑 Delete Memory",
+                            key=f"delete_memory_{memory_id}",
                             use_container_width=True
-                        )
+                        ):
 
-                    if save_memory:
-
-                        if edited_content.strip():
-
-                            update_item(
+                            delete_item(
                                 "memories",
-                                memory_id,
-                                {
-                                    "title": edited_content.strip()[:60],
-                                    "content": edited_content.strip()
-                                }
+                                memory_id
+                            )
+
+                            st.session_state.memories = get_items(
+                                "memories"
                             )
 
                             st.success(
-                                "Memory updated successfully!"
+                                "Memory deleted successfully!"
                             )
 
                             st.rerun()
 
-                        else:
-
-                            st.warning(
-                                "Memory cannot be empty."
-                            )
-
-                # ----------------------------------
-                # DELETE MEMORY
-                # ----------------------------------
-
-                if st.button(
-                    "🗑 Delete Memory",
-                    key=f"delete_memory_{memory_id}",
-                    use_container_width=True
-                ):
-
-                    delete_item("memories", memory_id)
-
-                    st.session_state.memories = get_items("memories")
-
-                    st.success(
-                        "Memory deleted successfully!"
-                    )
-
-                    st.rerun()
-
     else:
 
         st.info(
-            "Your captured memories will appear here."
+            "Your captured memories will appear here. "
+            "Use Quick Capture to save your first thought."
         )
 
 

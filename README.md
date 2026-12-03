@@ -4,6 +4,7 @@
 
 **Capture • Organize • Connect • Remember**
 
+
 An Demo Image
 
 <img width="1600" height="716" alt="WhatsApp Image 2026-12-03 at 19 15 26" src="https://github.com/user-attachments/assets/0bff95c6-377e-4d45-825b-f38e50a103b5" />
@@ -19,6 +20,7 @@ By integrating Google Gemini AI, Sentence Transformers, and ChromaDB, MemoryOS b
 
 The goal is to make personal information easier to manage, access, and connect.
 
+
 ## 🎯 Problem Statement
 
 In today's digital world, people collect information across multiple applications, documents, and platforms. Managing this scattered information can become difficult and time-consuming.
@@ -33,6 +35,7 @@ Some common challenges include:
 
 MemoryOS addresses these challenges by bringing information management and AI capabilities into one unified platform.
 
+
 ## 🎯 Project Objectives
 
 - Develop a centralized personal knowledge management system.
@@ -42,6 +45,7 @@ MemoryOS addresses these challenges by bringing information management and AI ca
 - Explore semantic search using text embeddings and vector databases.
 - Maintain persistent storage of application records.
 - Provide an intuitive and visually appealing user interface.
+
 
 ## 🚀 Key Features
 
@@ -58,6 +62,7 @@ MemoryOS addresses these challenges by bringing information management and AI ca
 | 🧩 Memory Extraction | Supports extracting useful information from conversations |
 | ⚙️ Settings | Application configuration |
 
+
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
@@ -72,6 +77,7 @@ MemoryOS addresses these challenges by bringing information management and AI ca
 | Plotly | Interactive visualizations |
 | Pandas | Data processing |
 | Python-dotenv | Environment variable management |
+
 
 ## 🏗️ Project Structure
 
@@ -111,9 +117,11 @@ AI_Second_Brain/
 
 *Note: Local database files, uploaded files, virtual environments, and generated files are excluded from the public repository where appropriate.*
 
+
 ## ⚙️ Installation and Setup
 
 Follow these steps to run MemoryOS on your local machine.
+
 
 ### 1. Clone the Repository
 
@@ -122,11 +130,13 @@ git clone https://github.com/muskanrana100/AI-Second-Brain-MemoryOS.git
 cd AI-Second-Brain-MemoryOS
 ```
 
+
 ### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
+
 
 ### 3. Activate the Environment
 
@@ -136,11 +146,13 @@ For Windows PowerShell:
 .\venv\Scripts\Activate.ps1
 ```
 
+
 ### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
+
 
 ### 5. Configure the Gemini API
 
@@ -156,6 +168,7 @@ GEMINI_MODEL=your_configured_model_name
 Replace the example values with your actual API key and the model name supported by your application.
 
 **Security:** Never upload your actual `.env` file or API key to GitHub.
+
 
 ### 6. Run the Application
 
@@ -182,11 +195,13 @@ MemoryOS uses two database technologies:
 
 Uploaded files are maintained separately in the `uploads/` directory.
 
+
 ## 🎨 User Interface
 
 MemoryOS uses a futuristic dark-purple visual theme with a clean dashboard layout and custom CSS styling.
 
 The interface is designed to provide a modern and organized experience across the application's different modules.
+
 
 ## 🔮 Future Enhancements
 
@@ -197,6 +212,7 @@ The interface is designed to provide a modern and organized experience across th
 - Fully responsive mobile interface.
 - Cloud deployment and synchronization.
 - Additional AI-powered productivity features.
+
 
 ## 👩‍💻 Contributor
 
@@ -216,6 +232,7 @@ B.Tech — Computer Science and Engineering (Artificial Intelligence)
 - AI and vector database integration.
 - User interface design and implementation.
 - Application testing and documentation.
+
 
 ## 🌟 Project Vision
 

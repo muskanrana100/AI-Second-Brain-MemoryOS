@@ -4,7 +4,9 @@
 
 **Capture • Organize • Connect • Remember**
 
-An Demo Video <img width="1600" height="716" alt="WhatsApp Image 2026-12-03 at 19 15 26" src="https://github.com/user-attachments/assets/0bff95c6-377e-4d45-825b-f38e50a103b5" />
+An Demo Image
+
+<img width="1600" height="716" alt="WhatsApp Image 2026-12-03 at 19 15 26" src="https://github.com/user-attachments/assets/0bff95c6-377e-4d45-825b-f38e50a103b5" />
 
 
 ## 🧠 About the Project

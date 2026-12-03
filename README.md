@@ -1,67 +1,102 @@
-# 💜 MemoryOS — AI Second Brain
+# 🧠 MemoryOS — AI Second Brain
 
 ### Your Personal AI-Powered Knowledge Management System
 
-**Capture • Organize • Connect • Remember**
+**Capture. Organize. Connect. Remember.**
 
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Try_MemoryOS-A855F7?style=for-the-badge)](https://memoryos-ai-second-brain.streamlit.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/muskanrana100/AI-Second-Brain-MemoryOS)
 
-An Demo Image
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Application-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Gemini](https://img.shields.io/badge/AI-Gemini-8E75B2?style=flat-square)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?style=flat-square&logo=sqlite)
+![ChromaDB](https://img.shields.io/badge/Vector_DB-ChromaDB-purple?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Deployed-success?style=flat-square)
 
-<img width="1600" height="716" alt="WhatsApp Image 2026-12-03 at 19 15 26" src="https://github.com/user-attachments/assets/0bff95c6-377e-4d45-825b-f38e50a103b5" />
+---
 
+## 🌟 About the Project
 
-## 🧠 About the Project
+**MemoryOS (AI Second Brain)** is an AI-powered personal knowledge management application designed to help users capture, organize, manage, and retrieve their information from one centralized workspace.
 
-**MemoryOS — AI Second Brain** is an AI-powered personal knowledge management application designed to act as a user's digital second brain.
+In today's digital world, people collect information from multiple sources, including notes, documents, tasks, projects, and research materials. However, managing and remembering all this information efficiently can become difficult.
 
-It provides a centralized workspace where users can capture, organize, manage, and retrieve their information, including notes, tasks, projects, and documents.
+MemoryOS addresses this challenge by combining traditional information management with Generative AI and semantic search technologies.
 
-By integrating Google Gemini AI, Sentence Transformers, and ChromaDB, MemoryOS brings together traditional information management and AI-powered capabilities.
+It provides a centralized digital workspace where users can manage their knowledge and interact with an AI assistant.
 
-The goal is to make personal information easier to manage, access, and connect.
-
+**The vision:** Build a personal digital second brain that makes information easier to store, organize, connect, and access.
 
 ## 🎯 Problem Statement
 
-In today's digital world, people collect information across multiple applications, documents, and platforms. Managing this scattered information can become difficult and time-consuming.
+People often struggle with:
 
-Some common challenges include:
+- Managing information scattered across different platforms.
+- Remembering important notes and ideas.
+- Organizing tasks, projects, and resources.
+- Finding previously stored information.
+- Connecting related knowledge from different sources.
 
-- Difficulty organizing personal information.
-- Losing track of important notes and ideas.
-- Managing tasks and projects across different platforms.
-- Difficulty retrieving previously stored information.
-- Lack of connections between related pieces of knowledge.
+Traditional note-taking applications mainly focus on storing information. MemoryOS aims to go further by integrating AI-powered assistance and knowledge management capabilities into one platform.
 
-MemoryOS addresses these challenges by bringing information management and AI capabilities into one unified platform.
+## ✨ Key Features
 
+### 📊 1. Dashboard
 
-## 🎯 Project Objectives
+- Centralized overview of the workspace.
+- Quick access to important sections.
+- Organized interface for managing personal knowledge.
 
-- Develop a centralized personal knowledge management system.
-- Provide organized management of notes, tasks, and projects.
-- Support document and file uploads.
-- Integrate an AI assistant using Google Gemini.
-- Explore semantic search using text embeddings and vector databases.
-- Maintain persistent storage of application records.
-- Provide an intuitive and visually appealing user interface.
+### 📝 2. Smart Notes
 
+- Create and manage personal notes.
+- Store information in a structured format.
+- Edit and update saved notes.
+- Maintain notes using persistent database storage.
 
-## 🚀 Key Features
+### 📚 3. Knowledge Management
 
-| Module | Description |
-|---|---|
-| 🏠 Home Dashboard | Centralized dashboard and application navigation |
-| 📝 Notes | Create, view, edit, and delete notes |
-| ✅ Tasks | Create and manage tasks and their statuses |
-| 📁 Projects | Organize and manage project information |
-| 📎 Assets | Upload, categorize, edit, delete, and download files |
-| 🕸️ Knowledge Graph | Supports semantic knowledge relationships and visualization |
-| 🤖 AI Assistant | Conversational interface powered by Google Gemini |
-| 💬 Chat History | Manage assistant conversations |
-| 🧩 Memory Extraction | Supports extracting useful information from conversations |
-| ⚙️ Settings | Application configuration |
+- Organize information in a centralized workspace.
+- Maintain structured records for different types of content.
+- Use vector database infrastructure for semantic knowledge capabilities.
 
+### 🕸️ 4. Knowledge Graph
+
+- Visualize relationships between knowledge items.
+- Explore connections between stored information.
+- Represent knowledge in a graph-based format.
+
+### ✅ 5. Task Management
+
+- Create and organize tasks.
+- Track personal work and activities.
+- Manage tasks from a centralized workspace.
+
+### 🚀 6. Project Management
+
+- Maintain project information.
+- Organize project-related records.
+- Keep important project details accessible.
+
+### 📁 7. Asset Management
+
+- Manage uploaded files and resources.
+- Organize assets into categories.
+- Keep study materials, research files, and project resources together.
+
+### 🤖 8. AI Assistant
+
+- Interact with a Generative AI-powered assistant.
+- Ask questions and receive AI-generated responses.
+- Use Gemini API integration for conversational assistance.
+
+### 🧠 9. Memory Infrastructure
+
+- Store structured information in SQLite.
+- Use ChromaDB as vector database infrastructure.
+- Use Sentence Transformers to generate text embeddings.
+- Support semantic knowledge retrieval workflows.
 
 ## 🛠️ Technology Stack
 
@@ -69,29 +104,77 @@ MemoryOS addresses these challenges by bringing information management and AI ca
 |---|---|
 | Python | Core programming language |
 | Streamlit | Interactive web application |
-| SQLite | Structured and persistent data storage |
+| Google Gemini API | Generative AI assistant |
+| SQLite | Structured data storage |
 | ChromaDB | Vector database |
-| Sentence Transformers | Text embedding generation |
-| Google Gemini API | AI-powered conversational capabilities |
-| NetworkX | Graph and network operations |
-| Plotly | Interactive visualizations |
-| Pandas | Data processing |
-| Python-dotenv | Environment variable management |
+| Sentence Transformers | Text embeddings |
+| Pandas | Data handling |
+| Plotly | Data visualization |
+| NetworkX | Graph-based knowledge representation |
+| python-dotenv | Environment configuration |
 
+## 🏗️ Project Architecture
 
-## 🏗️ Project Structure
+MemoryOS follows a modular architecture that separates the user interface, backend services, database operations, and AI functionality.
 
 ```text
-AI_Second_Brain/
+                 ┌─────────────────────────┐
+                 │       USER              │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │    STREAMLIT FRONTEND   │
+                 │                         │
+                 │ Dashboard | Notes       │
+                 │ Tasks     | Projects    │
+                 │ Assets    | AI Assistant│
+                 │ Knowledge Graph         │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │      BACKEND LAYER      │
+                 │                         │
+                 │ Database Management     │
+                 │ AI Integration          │
+                 │ Memory Extraction       │
+                 │ Chat History            │
+                 │ Vector Search           │
+                 └────────────┬────────────┘
+                              │
+                  ┌───────────┴───────────┐
+                  ▼                       ▼
+        ┌──────────────────┐    ┌──────────────────┐
+        │  SQLite Database │    │    ChromaDB      │
+        │                  │    │                  │
+        │ Structured Data  │    │ Vector Storage   │
+        └──────────────────┘    └──────────────────┘
+                  │                       │
+                  └───────────┬───────────┘
+                              ▼
+                 ┌─────────────────────────┐
+                 │    GOOGLE GEMINI API    │
+                 │                         │
+                 │ Generative AI Responses │
+                 └─────────────────────────┘
+```
+
+## 📂 Project Structure
+
+```text
+AI-Second-Brain-MemoryOS/
 │
 ├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── .env.example
 │
-├── assets/
-│   └── style.css
+├── page_modules/
+│   ├── notes.py
+│   ├── tasks.py
+│   ├── projects.py
+│   ├── assets.py
+│   ├── knowledge_graph.py
+│   ├── assistant.py
+│   └── settings.py
 │
 ├── backend/
 │   ├── database.py
@@ -100,52 +183,61 @@ AI_Second_Brain/
 │   ├── chat_history.py
 │   └── memory_extractor.py
 │
+├── assets/
+│   └── style.css
+│
 ├── database/
-│   └── chroma_db/
+│   └── (Local database files)
 │
-├── page_modules/
-│   ├── assets.py
-│   ├── assistant.py
-│   ├── knowledge_graph.py
-│   ├── notes.py
-│   ├── projects.py
-│   ├── settings.py
-│   └── tasks.py
+├── uploads/
+│   └── (Uploaded user files)
 │
-└── uploads/
+├── .streamlit/
+│   └── config.toml
+│
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
 ```
 
-*Note: Local database files, uploaded files, virtual environments, and generated files are excluded from the public repository where appropriate.*
-
+*Note: Local databases, uploaded user files, and environment secrets are excluded from the public repository.*
 
 ## ⚙️ Installation and Setup
 
-Follow these steps to run MemoryOS on your local machine.
-
+Follow these steps to run MemoryOS locally.
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/muskanrana100/AI-Second-Brain-MemoryOS.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
 cd AI-Second-Brain-MemoryOS
 ```
 
-
-### 2. Create a Virtual Environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
+Activate it:
 
-### 3. Activate the Environment
-
-For Windows PowerShell:
+**Windows:**
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+venv\Scripts\activate
 ```
 
+**macOS / Linux:**
+
+```bash
+source venv/bin/activate
+```
 
 ### 4. Install Dependencies
 
@@ -153,95 +245,115 @@ For Windows PowerShell:
 pip install -r requirements.txt
 ```
 
+### 5. Configure Environment Variables
 
-### 5. Configure the Gemini API
+Create a `.env` file in the root directory.
 
-Create a `.env` file in the root project directory.
-
-Add your configuration:
+Add your credentials:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=your_configured_model_name
 ```
 
-Replace the example values with your actual API key and the model name supported by your application.
+Get your Gemini API key from:
 
-**Security:** Never upload your actual `.env` file or API key to GitHub.
+https://aistudio.google.com/apikey
 
+**Important:** Never upload your actual API key or `.env` file to GitHub.
 
 ### 6. Run the Application
 
 ```bash
-python -m streamlit run app.py
+streamlit run app.py
 ```
 
-Open the local URL displayed in the terminal to access MemoryOS.
+The application will open in your browser.
 
-## 🗄️ Database and Storage
+## 🔐 Environment Variables
 
-MemoryOS uses two database technologies:
+| Variable | Description |
+|---|---|
+| `GEMINI_API_KEY` | API key used for Gemini integration |
+| `GEMINI_MODEL` | Configured Gemini model name |
 
-### SQLite
+For Streamlit Community Cloud, configure these values through the application's Secrets settings.
 
-- Stores structured application records.
-- Supports creating, retrieving, updating, and deleting records.
-- Provides persistent storage for application information.
+## 🌐 Live Application
 
-### ChromaDB
+Experience MemoryOS directly in your browser:
 
-- Stores vector representations of information.
-- Supports semantic similarity and knowledge retrieval workflows.
+[🚀 Launch MemoryOS — Live Application](https://memoryos-ai-second-brain.streamlit.app/)
 
-Uploaded files are maintained separately in the `uploads/` directory.
+The application is deployed using Streamlit Community Cloud.
 
+## 🧪 Testing and Validation
 
-## 🎨 User Interface
+The application has been manually tested for its main workflows, including:
 
-MemoryOS uses a futuristic dark-purple visual theme with a clean dashboard layout and custom CSS styling.
+- Application startup and dashboard loading.
+- Creating and saving notes.
+- Checking note persistence during a browser refresh.
+- Accessing application modules.
+- Testing the AI Assistant with a sample prompt.
+- Verifying the deployed application.
 
-The interface is designed to provide a modern and organized experience across the application's different modules.
-
+Further testing is needed to evaluate semantic retrieval quality, memory extraction accuracy, and long-term cloud data persistence.
 
 ## 🔮 Future Enhancements
 
-- Advanced semantic search and information retrieval.
-- Improved automatic memory extraction.
-- Enhanced interactive knowledge graph.
-- More contextual AI assistant capabilities.
-- Fully responsive mobile interface.
-- Cloud deployment and synchronization.
-- Additional AI-powered productivity features.
+MemoryOS is designed with scope for further development.
 
+Potential improvements include:
 
-## 👩‍💻 Contributor
+- Advanced semantic search across all stored knowledge.
+- More reliable automatic memory extraction.
+- Improved contextual AI responses.
+- Document summarization and question answering.
+- Enhanced knowledge graph relationships.
+- User authentication and personalized workspaces.
+- Cloud-based persistent storage and backup.
+- Improved file processing and document indexing.
+- Advanced analytics and productivity insights.
 
-### Muskan Rana
-### Mikhil Raj
+## 🎓 Project Information
 
-**Project Developer**
+| Detail | Information |
+|---|---|
+| Project Name | MemoryOS — AI Second Brain |
+| Domain | Artificial Intelligence / Generative AI |
+| Project Type | Web-Based AI Application |
+| Frontend | Streamlit |
+| Backend | Python |
+| AI Integration | Google Gemini API |
+| Database | SQLite and ChromaDB |
+| Developer | Muskan Rana |
+| Degree | B.Tech — Computer Science and Engineering (AI) |
+
+## 👩‍💻 Developer
+
+**Muskan Rana** , **Mikhil Raj**
 
 B.Tech — Computer Science and Engineering (Artificial Intelligence)
 
-**Project Responsibilities:**
+Third Year Student
 
-- Project planning and development.
-- Python and Streamlit application development.
-- Database design and integration.
-- Google Gemini API integration.
-- AI and vector database integration.
-- User interface design and implementation.
-- Application testing and documentation.
+- GitHub: [@muskanrana100](https://github.com/muskanrana100), [@mikhil-spec](https://github.com/mikhil-spec)
+- Project Repository: [AI-Second-Brain-MemoryOS](https://github.com/muskanrana100/AI-Second-Brain-MemoryOS)
+- Live Application: [MemoryOS](https://memoryos-ai-second-brain.streamlit.app/)
 
+## 📜 License
 
-## 🌟 Project Vision
+This project is currently developed as an academic project. Please contact the developer before redistributing or reusing substantial portions of the source code.
 
-MemoryOS aims to transform the way people manage their personal information by combining artificial intelligence with structured knowledge management.
+## 💜 Final Thoughts
 
-**One workspace. One connected knowledge system. Your digital second brain.**
+MemoryOS represents an exploration of how Artificial Intelligence and Generative AI can improve the way people manage and interact with personal knowledge.
+
+Rather than simply storing information, the goal is to build a system that helps people organize their thoughts, connect ideas, and make their information more accessible.
+
+**MemoryOS — Because your ideas deserve a second brain.**
 
 ---
 
-**Built with 💜 and Python**
-
-*MemoryOS — AI Second Brain*
+**Built with 💜, Python, and AI.**

@@ -1,6 +1,7 @@
 
 import os
 import time
+import streamlit as st
 
 from dotenv import load_dotenv
 from google import genai
@@ -14,11 +15,25 @@ from backend.database import get_user_profile
 
 load_dotenv()
 
-API_KEY = os.getenv("GEMINI_API_KEY")
+# Read Streamlit Cloud secrets safely
+try:
+    streamlit_secrets = st.secrets
+except Exception:
+    streamlit_secrets = {}
 
-MODEL_NAME = os.getenv(
-    "GEMINI_MODEL",
-    "gemini-3.5-flash-lite"
+# Read API key from local .env or Streamlit Cloud
+API_KEY = (
+    os.getenv("GEMINI_API_KEY")
+    or streamlit_secrets.get("GEMINI_API_KEY")
+)
+
+# Read model configuration
+MODEL_NAME = (
+    os.getenv("GEMINI_MODEL")
+    or streamlit_secrets.get(
+        "GEMINI_MODEL",
+        "gemini-3.5-flash-lite"
+    )
 )
 
 MAX_RETRIES = 3
@@ -32,7 +47,8 @@ RETRYABLE_ERRORS = [
 
 if not API_KEY:
     raise ValueError(
-        "GEMINI_API_KEY not found. Check your .env file."
+        "GEMINI_API_KEY not found. "
+        "Check your .env file or Streamlit Cloud secrets."
     )
 
 client = genai.Client(api_key=API_KEY)
